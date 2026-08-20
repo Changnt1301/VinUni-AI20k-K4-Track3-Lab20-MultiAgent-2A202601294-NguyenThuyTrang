@@ -97,7 +97,14 @@ python -m multi_agent_research_lab.cli multi-agent \
   --query "Research GraphRAG state-of-the-art and write a 500-word summary"
 ```
 
-Mặc định lệnh sẽ báo các `TODO` cần làm. Đây là chủ đích của starter repo.
+> **Trạng thái repo này:** tất cả các `TODO(student)` trong `src/` đã được implement (xem
+> `docs/design_template.md` cho thiết kế, `reports/benchmark_report.md` +
+> `reports/failure_mode_analysis.md` cho kết quả benchmark thật). Lệnh `multi-agent` ở trên chạy
+> thật ngay cả khi không có `OPENAI_API_KEY`/`TAVILY_API_KEY`, nhờ fallback offline deterministic
+> mô tả trong `services/llm_client.py` và `services/search_client.py` (dùng
+> `ai_agent_offline_research_corpus_v2/`). Còn 2 lệnh CLI khác: `trace` (xuất trace JSON) và
+> `benchmark` (chạy toàn bộ query trong `configs/lab_default.yaml` qua cả baseline lẫn
+> multi-agent rồi ghi báo cáo).
 
 ## Milestones trong 2 giờ lab
 

@@ -35,6 +35,16 @@ class Settings(BaseSettings):
 
     max_iterations: int = Field(default=6, ge=1, le=20, validation_alias="MAX_ITERATIONS")
     timeout_seconds: int = Field(default=60, ge=5, le=600, validation_alias="TIMEOUT_SECONDS")
+    max_retries_per_step: int = Field(
+        default=2, ge=1, le=5, validation_alias="MAX_RETRIES_PER_STEP"
+    )
+    enable_critic: bool = Field(default=True, validation_alias="ENABLE_CRITIC")
+
+    corpus_dir: str = Field(
+        default="ai_agent_offline_research_corpus_v2",
+        validation_alias="CORPUS_DIR",
+        description="Offline corpus used by SearchClient when no live search provider is set.",
+    )
 
 
 @lru_cache(maxsize=1)

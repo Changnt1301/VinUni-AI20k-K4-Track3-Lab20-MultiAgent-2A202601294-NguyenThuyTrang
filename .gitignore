@@ -11,3 +11,7 @@ build/
 reports/*.json
 reports/*.md
 !.gitkeep
+# Deliverables (see README.md "Deliverables"): keep these committed even though generated
+# trace_*.json exports above stay ignored (bulky, timestamped, regenerable via `malab trace`).
+!reports/benchmark_report.md
+!reports/failure_mode_analysis.md

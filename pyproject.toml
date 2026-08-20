@@ -54,6 +54,15 @@ strict = true
 warn_return_any = true
 warn_unused_configs = true
 mypy_path = "src"
+# Type-check only this package's own code. Without this, strict mode follows every import into
+# langchain/langgraph/openai's large internal type graphs, which is extremely slow and checks
+# code we don't own. `ignore_missing_imports` covers any dependency that ships no stubs at all.
+follow_imports = "silent"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["langgraph.*", "langchain_core.*", "openai.*", "langsmith.*", "tavily.*", "yaml.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]

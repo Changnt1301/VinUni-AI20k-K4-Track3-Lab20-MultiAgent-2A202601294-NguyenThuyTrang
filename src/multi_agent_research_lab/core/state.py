@@ -21,6 +21,8 @@ class ResearchState(BaseModel):
     research_notes: str | None = None
     analysis_notes: str | None = None
     final_answer: str | None = None
+    critic_notes: str | None = None
+    """Bonus CriticAgent output. Extended here per core/state.py docstring guidance."""
 
     agent_results: list[AgentResult] = Field(default_factory=list)
     trace: list[dict[str, Any]] = Field(default_factory=list)
@@ -32,3 +34,12 @@ class ResearchState(BaseModel):
 
     def add_trace_event(self, name: str, payload: dict[str, Any]) -> None:
         self.trace.append({"name": name, "payload": payload})
+
+    def has_run(self, agent_name: str) -> bool:
+        """True if an agent with this name has already produced a result.
+
+        Used by the supervisor/critic to avoid re-running a one-shot stage (e.g. critic)
+        and to detect stalled stages for retry/fallback logic.
+        """
+
+        return any(result.agent == agent_name for result in self.agent_results)
